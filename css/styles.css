@@ -1,4 +1,3 @@
-/* ------------------------------------------------- */
 /* Custom Properties   */
 :root {
     --color-marron: #A0522D;
@@ -28,7 +27,7 @@ body {
     line-height: 1.6;
     color: var(--color-marron);
     background-color: var(--color-beige);
-    padding-top: 80px;
+    padding-top: 80px; /* Space for fixed header */
 }
 
 h1, h2, h3 {
@@ -51,8 +50,39 @@ ul {
     list-style: none;
 }
 
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
 
+.page-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
 
+.btn {
+    display: inline-block;
+    background-color: var(--color-dorado);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-sans);
+    font-weight: var(--weight-medium);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #b88a23;
+}
+
+/* ------------------- */
+/* Header & Navigation */
+/* ------------------- */
 .main-header {
     position: fixed;
     top: 0;
@@ -116,6 +146,8 @@ ul {
     display: block; /* Shown by default on mobile */
 }
 
+/* -------------------------------------- */
+/* Hero Section        */
 .hero {
     display: flex;
     align-items: center;
@@ -145,6 +177,56 @@ ul {
     font-weight: var(--weight-light);
 }
 
+/* --------------------------------- */
+/* Product Grid        */
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.product-card-image img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.product-card-info {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card-info h3 {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-card-info .price {
+    font-size: 1.1rem;
+    font-weight: var(--weight-bold);
+    color: var(--color-verde);
+    margin-top: auto; /* Pushes price to the bottom */
+    padding-top: 1rem;
+}
+
 .main-footer {
     text-align: center;
     padding: 2rem 1.5rem;
@@ -156,9 +238,10 @@ ul {
 /* ----------------------------------------------- */
 /* Responsive Design   */
 
+/* Tablet */
 @media (min-width: 768px) {
     .nav-toggle {
-        display: none; 
+        display: none;
     }
 
     .nav-menu {
@@ -189,6 +272,7 @@ ul {
     }
 }
 
+/* Desktop */
 @media (min-width: 1024px) {
     .product-grid {
         grid-template-columns: repeat(3, 1fr);
