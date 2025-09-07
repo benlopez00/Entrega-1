@@ -133,7 +133,7 @@ ul {
     transition: color 0.3s;
 }
 
-.nav-menu-link:hover, .nav-link-active {
+.nav-menu-link:hover {
     color: var(--color-dorado);
     border-bottom: 2px solid var(--color-dorado);
     padding-bottom: 4px;
